@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aura Farm · Live</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&family=Outfit:wght@400;600;800&display=swap"><style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#f4f1ff;background:#10101b}*{box-sizing:border-box}body{margin:0}header{padding:24px 18px;background:linear-gradient(130deg,#322057,#141424);border-bottom:1px solid #49376a}h1{margin:0;font-size:32px}h2{margin:0 0 12px;font-size:21px}.sub{color:#c2b5dc}main{max-width:760px;margin:auto;padding:18px}nav{display:flex;gap:8px;overflow:auto;padding:12px 0}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 15px;background:#8656ee;color:white;font-weight:700}button.secondary{background:#28243d}button:focus-visible{outline:3px solid gold}.panel{background:#1e1b2e;border:1px solid #423655;border-radius:18px;padding:18px;margin:14px 0}.gold{color:#f6cc69}.muted{color:#bdb2d1;font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}input,textarea,select{width:100%;padding:12px;border-radius:10px;background:#141223;color:white;border:1px solid #54446d;margin:7px 0 12px}label{display:block;margin-top:10px}article{padding:13px 0;border-bottom:1px solid #3d3550}article:last-child{border:0}.pill{display:inline-block;border-radius:30px;padding:5px 9px;background:#423258;color:#f6cc69;font-size:12px}small{color:#c5b6df}a{color:#d9c3ff}footer{text-align:center;padding:25px;color:#a89cbe}
+
+/* Aura Farm: electric arcade visual refresh */
+:root{color:#fff8ec;background:#090b19;font-family:system-ui,-apple-system,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 85% 3%,#6625b755,transparent 38%),radial-gradient(ellipse at 0% 35%,#04d5c42e,transparent 40%),#090b19}
+header{position:relative;overflow:hidden;padding:37px 18px 43px;background:linear-gradient(115deg,#28105b,#441783 48%,#112c56);border-bottom:3px solid #e4ff62;box-shadow:0 12px 45px #9d4bff44}
+header:before{content:"";position:absolute;width:250px;height:250px;right:-55px;top:-110px;border:35px solid #ffffff13;border-radius:50%;transform:rotate(-20deg)}
+header:after{content:"✦   ✧   ✦";position:absolute;right:9%;bottom:8px;font-size:28px;letter-spacing:20px;color:#e8ff73;opacity:.65;pointer-events:none}
+header h1{font-size:clamp(37px,9vw,66px);font-weight:1000;letter-spacing:-2px;line-height:1.05;color:#f2ff76;text-shadow:4px 4px 0 #ff39a4,0 0 25px #ec68ff88;transform:rotate(-1deg)}
+header .sub{font-size:17px;color:#f6eaff;font-weight:650;max-width:460px}
+header .pill{background:#f2ff76;color:#231046;font-weight:900;box-shadow:0 0 22px #e8ff7c77}
+main{padding-top:23px}
+nav{gap:10px;padding:16px 0;scrollbar-width:thin}
+button{background:linear-gradient(135deg,#fa3db2,#8a49ff);box-shadow:0 5px 0 #49217c,0 8px 20px #0006;transition:transform .12s,filter .12s;letter-spacing:.1px}
+button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #49217c}
+button.secondary{background:#292442;border:1px solid #755da6;box-shadow:none}
+nav button{white-space:nowrap;border-radius:999px;padding:11px 16px}
+nav button:not(.secondary){background:#e9ff73;color:#241146;box-shadow:0 4px 0 #8b9e38}
+.panel{background:linear-gradient(150deg,#262040f2,#16152df5);border:1px solid #8055c5;border-radius:22px;padding:20px;box-shadow:0 8px 30px #0006,inset 0 1px #ffffff14}
+.panel h2{color:#f0ff84;font-weight:900}
+.panel:first-of-type{border-color:#ec55c5;background:linear-gradient(110deg,#40205c,#1a1d43)}
+.gold{color:#f0ff76;font-weight:900}
+.pill{background:#4d296b;border:1px solid #a86deb;color:#f4ff83;font-weight:800}
+input,textarea,select{background:#10132c;border:1px solid #8460ba;border-radius:12px}
+input:focus,textarea:focus,select:focus{outline:2px solid #eaff76}
+article{padding:18px 0;border-color:#634b84}
+article b{font-size:17px}
+a{color:#f2ff76;font-weight:700}
+footer{color:#c4b9d6}
+@media(max-width:480px){header{padding-top:30px}header .pill{font-size:10px}main{padding:13px}nav button{font-size:13px;padding:10px 13px}.panel{padding:16px}}
+
+/* Bold sports-arcade typography */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap');
+:root{font-family:'Outfit',system-ui,sans-serif}
+header h1{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:900;font-style:italic;letter-spacing:1px;font-size:clamp(56px,12vw,88px);line-height:.9;text-transform:uppercase}
+h2,.panel h2{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:clamp(25px,5vw,32px);letter-spacing:.6px;text-transform:uppercase}
+button,.pill,nav button{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:17px;letter-spacing:.5px;text-transform:uppercase}
+nav button{font-size:16px}
+article b{font-family:'Barlow Condensed',Impact,sans-serif;font-size:23px;font-weight:800;letter-spacing:.2px}
+header .sub{font-family:'Outfit',system-ui,sans-serif;font-size:18px;font-weight:600}
+input,textarea,select{font-family:'Outfit',system-ui,sans-serif}
+@media(max-width:480px){nav button{font-size:15px}header h1{font-size:clamp(54px,13vw,72px)}}
+</style><style>0,700;0,800;0,900;1,800;1,900&family=Outfit:wght@400;500;600;700;800&display=swap');
+:root{font-family:Outfit,system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 60% -15%,#a43cff55,transparent 48%),#09081d}
+header{min-height:260px;padding:35px 16px 38px;background:linear-gradient(180deg,#120e3b66,#160b35e8),radial-gradient(circle at 75% 15%,#e14b83 0%,#6626a9 35%,#13103c 75%);border-bottom:3px solid #d92fff;box-shadow:0 8px 35px #ad2bff66}
+header:before{content:"";position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0;background:repeating-linear-gradient(105deg,transparent 0 32px,#ffffff08 33px 35px,transparent 36px 70px);pointer-events:none}
+header:after{content:"⚡";font-size:105px;right:4%;top:65px;bottom:auto;color:#e9ff27;opacity:.15;letter-spacing:0}
+header h1{font-family:'Barlow Condensed',Impact,sans-serif;font-style:italic;font-weight:900;font-size:clamp(64px,13vw,112px);line-height:.88;letter-spacing:-1px;color:#f2ff42;text-shadow:4px 5px 0 #e02ba9,8px 9px 0 #3c146f,0 0 24px #d52cff;transform:skew(-5deg) rotate(-2deg);margin:8px 0 19px}
+header .sub{font-size:clamp(14px,3.4vw,18px);text-transform:uppercase;font-weight:800;letter-spacing:.4px;color:#fff}
+header .pill{background:#e9ff42;color:#1c113c;border-color:#f7ffab}
+main{max-width:900px}
+.panel{border:2px solid #ad4dff;background:linear-gradient(145deg,#251044,#110e2e 80%);box-shadow:0 0 14px #a03dff55,inset 0 1px #ffffff16;border-radius:23px}
+.panel:first-of-type{background:linear-gradient(105deg,#341457,#191439);border-color:#bd51ff}
+.panel h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(29px,6vw,40px);font-style:italic;font-weight:900;letter-spacing:.5px;color:#f0ff4c;text-shadow:2px 2px #71208b}
+button{font-family:'Barlow Condensed',Impact,sans-serif;font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;background:linear-gradient(135deg,#edff36,#a9ed00);color:#170e38;box-shadow:0 4px 0 #61881a,0 0 18px #d8ff3677}
+button.secondary{color:#fff;background:linear-gradient(145deg,#2d2055,#18122f);border:1px solid #a747ff;box-shadow:0 0 8px #ab36ff44}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow:visible;margin:14px 0}
+nav button{min-width:0;white-space:normal;line-height:1.05;min-height:82px;padding:10px 5px;border:2px solid #a945ff!important;border-radius:15px!important;font-size:clamp(12px,2.5vw,18px)!important;box-shadow:0 0 10px #a733ff88!important}
+nav button:not(.secondary){border-color:#eaff2b!important;background:linear-gradient(155deg,#f3ff43,#baff13);box-shadow:0 0 15px #eaff3e99!important}
+article{border-color:#8542b9}
+article b{font-family:'Barlow Condensed',Impact,sans-serif;font-size:24px;font-weight:800}
+.gold{color:#edff45}
+.pill{border:1px solid #b754f6;background:#341451;color:#f1ff60}
+input,textarea,select{border:1px solid #9a65dd;background:#130e2b}
+a{color:#eaff42}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.stat{border:1px solid #a54aff;background:#170e32;border-radius:15px;padding:14px 8px;text-align:center;box-shadow:0 0 9px #9b36f855}
+.stat strong{display:block;font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(24px,5vw,36px);color:#f1ff43}
+.stat span{font-size:12px;color:#ddd1f1}
+.stat-icon{font-size:25px}
+.hero-mini{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:900;font-style:italic;font-size:26px;color:#eaff43}
+@media(max-width:520px){header{min-height:210px;padding:28px 14px}header h1{font-size:clamp(56px,13.2vw,76px)}header .row{align-items:flex-start}header .pill{font-size:10px}main{padding:12px}nav{gap:5px}nav button{min-height:70px;padding:7px 2px;font-size:11px!important}.panel{padding:15px}.stat{padding:10px 4px}.stat span{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){.panel{animation:appear .35s ease both}@keyframes appear{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+</style><style>.error{color:#ffb6bc}.ok{color:#aaf0c6}button:disabled{opacity:.5;cursor:wait} [hidden]{display:none!important} #status{overflow-wrap:anywhere} .vote-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vote-form label{grid-column:1/-1} .panel p{overflow-wrap:anywhere}</style></head><body><header><div style="max-width:760px;margin:auto"><div class="row"><h1>AURA FARM</h1><span class="pill">ONLINE BETA</span></div><p class="sub">REAL-LIFE HIGHLIGHTS ★ YOUR CREW DECIDES THE AURA</p></div></header><main><p id="status" role="status"></p><div id="account"></div><section id="game" hidden><section class="panel"><label>Active league<select id="league-select"></select></label><small id="sync"></small></section><nav id="nav" aria-label="Game sections"></nav><div id="view"></div></section></main><footer>Online beta · Private leagues · Video uploads and AI judging coming later</footer><script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import {SUPABASE_URL,SUPABASE_ANON_KEY} from './supabase-config.js';
+const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let user=null,profile=null,leagues=[],active='',tab='Feed',roster=[],cases=[],channel=null,timer=null,epoch=0,loading=false,ready=false;
+const tabs=['Feed','Aura Court','Leaderboard','Hall of Fame','League'],icons=['🎬','⚖️','🏆','🌟','👥'];
+function notice(s,error=false){$('status').textContent=s;$('status').className=error?'error':'ok'}
+function stop(){epoch++;if(channel)db.removeChannel(channel);channel=null;clearInterval(timer);timer=null;ready=false;roster=[];cases=[]}
+function bind(id,fn){const f=$(id);if(!f)return;f.onsubmit=async e=>{e.preventDefault();const data=new FormData(f),buttons=[...f.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{await fn(data,e.submitter)}catch(err){notice(err.message||String(err),true)}finally{buttons.forEach(b=>b.disabled=false)}}}
+function check(r){if(r.error)throw r.error;return r.data}
+async function load(){if(loading)return;loading=true;stop();try{
+ user=(await db.auth.getUser()).data.user;
+ $('game').hidden=!user;$('account').hidden=!!user;
+ if(!user){$('account').innerHTML='<section class="panel"><h2>Join the farm</h2><form id="auth"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="6" required></label><button value="in">Sign in</button> <button class="secondary" value="up">Create account</button></form></section>';bind('auth',async(d,b)=>{const args={email:d.get('email'),password:d.get('password')};if(b.value==='up'){check(await db.auth.signUp({...args,options:{emailRedirectTo:new URL('./multiplayer.html',location.href).href}}));notice('Check your email to confirm your account.')}else{check(await db.auth.signInWithPassword(args));notice('Signed in.')}await load()});return}
+ profile=check(await db.from('profiles').select('display_name').eq('id',user.id).maybeSingle());
+ const memberships=check(await db.from('memberships').select('league_id').eq('user_id',user.id));
+ leagues=memberships.length?check(await db.from('leagues').select('id,name,invite_code').in('id',memberships.map(m=>m.league_id))):[];
+ const remembered=localStorage.getItem('aura-active-'+user.id);
+ active=leagues.some(l=>l.id===active)?active:leagues.some(l=>l.id===remembered)?remembered:leagues[0]?.id||'';
+ $('league-select').innerHTML=leagues.length?leagues.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>').join(''):'<option value="">No league yet</option>';
+ $('league-select').value=active;$('league-select').onchange=()=>{active=$('league-select').value;localStorage.setItem('aura-active-'+user.id,active);start()};
+ if(!active)tab='League';start();
+ }catch(e){notice(e.message,true)}finally{loading=false}}
+function start(){stop();render();if(!active)return;const id=active;channel=db.channel('unified-'+id+'-'+epoch).on('postgres_changes',{event:'*',schema:'public',table:'court_cases',filter:'league_id=eq.'+id},refresh).on('postgres_changes',{event:'*',schema:'public',table:'court_votes'},refresh).on('postgres_changes',{event:'*',schema:'public',table:'aura_awards',filter:'league_id=eq.'+id},refresh).subscribe();timer=setInterval(refresh,5000);refresh()}
+let pending=new Set();
+async function refresh(){const e=epoch,id=active;if(!id||pending.has(e))return;pending.add(e);try{const [r,c]=await Promise.all([db.rpc('court_roster',{p_league:id}),db.from('court_cases').select('*,court_votes(voter_id,approve,points)').eq('league_id',id).order('created_at',{ascending:false}).limit(100)]);if(e!==epoch)return;const nextR=check(r),nextC=check(c);const changed=!ready||JSON.stringify([roster,cases])!==JSON.stringify([nextR,nextC]);roster=nextR;cases=nextC;ready=true;$('sync').textContent='Synced '+new Date().toLocaleTimeString();if(changed&&tab!=='League'&&!$('view').contains(document.activeElement))render();else if(changed&&tab!=='League'&& !['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName))render();}catch(err){if(e===epoch)$('sync').textContent='Sync error: '+err.message}finally{pending.delete(e)}}
+function post(c,vote=false){const vs=c.court_votes||[],yes=vs.filter(v=>v.approve).length,no=vs.length-yes,can=vote&&c.state==='open'&&c.eligible.includes(user.id)&&!vs.some(v=>v.voter_id===user.id);return '<article><div class="row"><b>'+esc(c.title)+'</b><span class="pill">'+esc(c.state)+'</span></div><p class="muted">By '+esc(roster.find(r=>r.player_id===c.player_id)?.display_name||'Player')+'</p><p>👍 '+yes+' · 👎 '+no+' · <span class="gold">+'+esc(c.awarded)+' aura</span></p>'+(can?'<form class="vote-form" data-case="'+esc(c.id)+'"><label>Suggested points (1–100)<input type="number" name="points" min="1" max="100" value="50" required></label><button value="yes">Gain aura</button><button class="secondary" value="no" formnovalidate>No aura</button></form>':'')+'</article>'}
+function render(){if(!user)return;$('nav').innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" class="'+(t===tab?'':'secondary')+'"><span style="display:block;font-size:23px">'+icons[i]+'</span>'+t+'</button>').join('');$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=tabs[Number(b.dataset.tab)];render()});let out='';
+ if(tab==='League'){out='<section class="panel"><h2>Player profile</h2><p>'+esc(user.email)+'</p><form id="profile"><label>Display name<input name="name" maxlength="40" required value="'+esc(profile?.display_name||'')+'"></label><button>Save profile</button></form><button id="logout" class="secondary">Sign out</button></section><section class="panel"><h2>Your leagues</h2>'+leagues.map(l=>'<article><b>'+esc(l.name)+'</b><p>Invite code: <strong class="gold">'+esc(l.invite_code)+'</strong></p></article>').join('')+'<form id="create"><label>New league<input name="name" maxlength="70" required></label><button>Create private league</button></form><form id="join"><label>Invitation code<input name="code" required></label><button>Join league</button></form></section>'}
+ else if(!active)out='<section class="panel">Create or join a league in the League tab.</section>';
+ else if(!ready)out='<section class="panel">Loading league data…</section>';
+ else if(tab==='Feed'){out='<section class="panel"><h2>Your aura stats</h2><div class="stats"><div class="stat"><strong>'+esc(roster.find(r=>r.player_id===user.id)?.points||0)+'</strong><span>Your aura</span></div><div class="stat"><strong>'+roster.reduce((s,r)=>s+Number(r.points),0)+'</strong><span>League aura</span></div><div class="stat"><strong>'+roster.length+'</strong><span>Members</span></div></div></section><section class="panel"><h2>Submit a moment</h2><form id="submit"><label>What happened?<input name="title" maxlength="200" required></label><button>Send to Aura Court</button></form><small>At least one other league member must join before submitting.</small></section><section class="panel"><h2>Recent moments</h2>'+(cases.map(c=>post(c)).join('')||'No moments yet.')+'</section>'}
+ else if(tab==='Aura Court')out='<section class="panel"><h2>⚖️ Aura Court</h2><p>One vote per eligible member. Majority approval awards the average suggested points.</p>'+(cases.filter(c=>c.state==='open').map(c=>post(c,true)).join('')||'No pending achievements.')+'</section>';
+ else if(tab==='Leaderboard')out='<section class="panel"><h2>🏆 Leaderboard</h2>'+roster.map((r,i)=>'<article class="row"><b>#'+(i+1)+' '+esc(r.display_name)+'</b><span class="gold">'+esc(r.points)+' aura</span></article>').join('')+'</section>';
+ else out='<section class="panel"><h2>🌟 Hall of Fame</h2><p>Recent approved league achievements. Video uploads and AI ranking are not enabled yet.</p>'+(cases.filter(c=>c.state==='approved').map(c=>post(c)).join('')||'No approved moments yet.')+'</section>';
+ $('view').innerHTML=out;
+ bind('profile',async d=>{check(await db.from('profiles').upsert({id:user.id,display_name:String(d.get('name')).trim()}));notice('Profile saved');await load()});
+ bind('create',async d=>{active=check(await db.rpc('create_aura_league',{p_name:d.get('name')}));notice('League created');await load()});
+ bind('join',async d=>{active=check(await db.rpc('join_aura_league',{p_code:d.get('code')}));notice('Joined league');await load()});
+ if($('logout'))$('logout').onclick=async()=>{try{check(await db.auth.signOut());notice('Signed out');await load()}catch(e){notice(e.message,true)}};
+ bind('submit',async d=>{check(await db.rpc('court_submit',{p_league:active,p_title:d.get('title')}));notice('Achievement submitted');tab='Aura Court';await refresh();render()});
+ $('view').querySelectorAll('[data-case]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const approve=e.submitter.value==='yes',points=approve?Number(new FormData(f).get('points')):0;const bs=[...f.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);try{check(await db.rpc('court_vote',{p_case:f.dataset.case,p_approve:approve,p_points:points}));notice('Vote recorded');await refresh();render()}catch(err){notice(err.message,true)}finally{bs.forEach(b=>b.disabled=false)}});
+}
+$('view').addEventListener('focusout',()=>setTimeout(()=>{if(tab!=='League'&&!$('view').contains(document.activeElement)&&ready&&!$('view').querySelector('form input:not([type=number]):focus')){/* next sync or tab change refreshes */}},0));
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='SIGNED_OUT')setTimeout(load,0)});load();
+</script></body></html>
