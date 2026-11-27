@@ -1,5 +1,3 @@
-// Fill these values from Supabase → Project Settings → API.
-// The publishable/anon key is safe in browser code WITH row-level security enabled.
-// NEVER put the service_role or secret key here.
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+// Public browser configuration. Access is controlled by Supabase RLS.
+export const SUPABASE_URL = 'https://kuwqzofrhxlhpfhnsdln.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_16d8RCFlVWf9u9fCtvrFKg_QqykuZRV';
