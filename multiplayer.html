@@ -8,21 +8,52 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 if(!SUPABASE_URL||!SUPABASE_ANON_KEY){app.innerHTML='<div class="card"><h2>Setup needed</h2><p>Configure Supabase URL and publishable key in <code>supabase-config.js</code>, then run <code>supabase-schema.sql</code> in your Supabase project.</p></div>'}
 else{
 const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let user=null;
+let user=null, channel=null, activeLeague=null, poll=null;
+function stopCourt(){if(channel)db.removeChannel(channel);channel=null;clearInterval(poll);activeLeague=null;}
 const notice=(s,err=false)=>{status.className=err?'error':'ok';status.textContent=s};
 async function load(){
+ stopCourt();
  const {data:{user:u}}=await db.auth.getUser();user=u;
  if(!user){app.innerHTML='<div class="card"><h2>Sign in / Sign up</h2><form id="auth"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" minlength="6" placeholder="Password" required><button name="mode" value="signin">Sign in</button><button name="mode" value="signup">Create account</button></form></div>';app.querySelector('#auth').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget),mode=e.submitter.value;const args={email:f.get('email'),password:f.get('password')};const {error}=mode==='signup'?await db.auth.signUp(args):await db.auth.signInWithPassword(args);notice(error?.message|| (mode==='signup'?'Account created. Check your email if confirmation is enabled.':'Signed in.'),!!error);if(!error)await load()};return}
  const {data:profile}=await db.from('profiles').select('display_name').eq('id',user.id).maybeSingle();
  const {data:member,error:memberErr}=await db.from('memberships').select('league_id').eq('user_id',user.id);
  const ids=(member||[]).map(x=>x.league_id);
  const leagues=ids.length?(await db.from('leagues').select('id,name,invite_code').in('id',ids)).data||[]:[];
- app.innerHTML='<div class="card"><h2>Player profile</h2><p>'+esc(user.email)+'</p><form id="profile"><input name="name" maxlength="40" placeholder="Display name" required value="'+esc(profile?.display_name||'')+'"><button>Save profile</button></form><button id="logout">Sign out</button></div><div class="card"><h2>Create a league</h2><form id="create"><input name="name" maxlength="70" placeholder="League name" required><button>Create private league</button></form></div><div class="card"><h2>Join with invite code</h2><form id="join"><input name="code" placeholder="Invitation code" required><button>Join league</button></form></div><div class="card"><h2>Your leagues</h2>'+(memberErr?'<p class="error">'+esc(memberErr.message)+'</p>':leagues.length?leagues.map(l=>'<div class="league"><b>'+esc(l.name)+'</b><p class="muted">Invite code: <strong>'+esc(l.invite_code)+'</strong></p><button data-league="'+esc(l.id)+'">View leaderboard</button><div id="board-'+esc(l.id)+'"></div></div>').join(''):'<p>No leagues yet. Create one or join with a code.</p>')+'</div>';
+ app.innerHTML='<div class="card"><h2>Player profile</h2><p>'+esc(user.email)+'</p><form id="profile"><input name="name" maxlength="40" placeholder="Display name" required value="'+esc(profile?.display_name||'')+'"><button>Save profile</button></form><button id="logout">Sign out</button></div><div class="card"><h2>Create a league</h2><form id="create"><input name="name" maxlength="70" placeholder="League name" required><button>Create private league</button></form></div><div class="card"><h2>Join with invite code</h2><form id="join"><input name="code" placeholder="Invitation code" required><button>Join league</button></form></div><div class="card"><h2>Your leagues</h2>'+(memberErr?'<p class="error">'+esc(memberErr.message)+'</p>':leagues.length?leagues.map(l=>'<div class="league"><b>'+esc(l.name)+'</b><p class="muted">Invite code: <strong>'+esc(l.invite_code)+'</strong></p><button data-league="'+esc(l.id)+'">Open Aura Court &amp; leaderboard</button><div id="board-'+esc(l.id)+'"></div></div>').join(''):'<p>No leagues yet. Create one or join with a code.</p>')+'</div>';
  app.querySelector('#logout').onclick=async()=>{await db.auth.signOut();notice('Signed out');load()};
  app.querySelector('#profile').onsubmit=async e=>{e.preventDefault();const name=new FormData(e.currentTarget).get('name').trim();const {error}=await db.from('profiles').upsert({id:user.id,display_name:name});notice(error?.message||'Profile saved',!!error);if(!error)load()};
  app.querySelector('#create').onsubmit=async e=>{e.preventDefault();const {data,error}=await db.rpc('create_aura_league',{p_name:new FormData(e.currentTarget).get('name')});notice(error?.message||'League created!',!!error);if(!error)load()};
  app.querySelector('#join').onsubmit=async e=>{e.preventDefault();const {error}=await db.rpc('join_aura_league',{p_code:new FormData(e.currentTarget).get('code')});notice(error?.message||'Joined league!',!!error);if(!error)load()};
- app.querySelectorAll('[data-league]').forEach(b=>b.onclick=async()=>{const id=b.dataset.league,box=document.getElementById('board-'+id);const {data:members,error:me}=await db.from('memberships').select('user_id').eq('league_id',id);const {data:awards,error:ae}=await db.from('aura_awards').select('player_id,points').eq('league_id',id);if(me||ae){box.textContent=me?.message||ae?.message;return}const scores={};(members||[]).forEach(m=>scores[m.user_id]=0);(awards||[]).forEach(a=>scores[a.player_id]=(scores[a.player_id]||0)+a.points);const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);box.innerHTML='<p class="muted">League members: '+(members||[]).length+' · Aura points (server verified only)</p>'+ranked.map(([uid,n],i)=>'<p>#'+(i+1)+' '+(uid===user.id?'You':esc(uid.slice(0,8)))+' — '+n+' aura</p>').join('')+'<small>Member display names and verified voting awards are coming next.</small>'});
+ app.querySelectorAll('[data-league]').forEach(b=>b.onclick=async()=>{
+ const id=b.dataset.league,box=document.getElementById('board-'+id);
+ stopCourt();activeLeague=id;
+ document.querySelectorAll('[id^="board-"]').forEach(x=>x.innerHTML='');
+ box.innerHTML='<h2>⚖️ Aura Court</h2><form id="submit-case"><input name="title" maxlength="200" placeholder="What cool thing did you do?" required><button>Submit achievement</button></form><p class="muted" id="court-status"></p><div id="court-board"></div>';
+ const board=box.querySelector('#court-board'),msg=box.querySelector('#court-status');
+ let busy=false;
+ async function refresh(){
+ if(busy||activeLeague!==id||!box.isConnected)return;
+ busy=true;
+ try{
+ const [ro,ca]=await Promise.all([db.rpc('court_roster',{p_league:id}),db.from('court_cases').select('*,court_votes(voter_id,approve,points)').eq('league_id',id).order('created_at',{ascending:false}).limit(50)]);
+ if(activeLeague!==id||!box.isConnected)return;
+ if(ro.error||ca.error){msg.textContent=ro.error?.message||ca.error?.message;return}
+ const names=Object.fromEntries(ro.data.map(x=>[x.player_id,x.display_name]));
+ const focused=board.contains(document.activeElement)&&document.activeElement.tagName==='INPUT';
+ if(focused)return;
+ board.innerHTML='<h2>Leaderboard</h2>'+ro.data.map((x,i)=>'<p>#'+(i+1)+' '+esc(x.display_name)+' — '+esc(x.points)+' aura</p>').join('')+'<h2>Recent achievements</h2>'+ca.data.map(c=>{
+ const votes=c.court_votes||[],yes=votes.filter(v=>v.approve).length,no=votes.length-yes;
+ const can=c.state==='open'&&c.eligible.includes(user.id)&&!votes.some(v=>v.voter_id===user.id);
+ return '<div class="league"><b>'+esc(c.title)+'</b><p>'+esc(names[c.player_id]||'Player')+' · '+esc(c.state)+' · '+yes+' approve / '+no+' reject</p>'+(c.state==='approved'?'<p>+'+c.awarded+' aura</p>':'')+(can?'<form data-case="'+esc(c.id)+'"><input name="points" type="number" min="1" max="100" value="50" required><button value="yes">Approve</button><button value="no" formnovalidate>Reject</button></form>':'')+'</div>';
+ }).join('');
+ board.querySelectorAll('form').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const approve=e.submitter.value==='yes',points=approve?Number(new FormData(f).get('points')):0;f.querySelectorAll('button').forEach(x=>x.disabled=true);const {error}=await db.rpc('court_vote',{p_case:f.dataset.case,p_approve:approve,p_points:points});msg.textContent=error?.message||'Vote recorded';f.querySelectorAll('button').forEach(x=>x.disabled=false);await refresh()});
+ }finally{busy=false}
+ }
+ box.querySelector('#submit-case').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,btn=f.querySelector('button');btn.disabled=true;const {error}=await db.rpc('court_submit',{p_league:id,p_title:new FormData(f).get('title')});msg.textContent=error?.message||'Achievement submitted';if(!error)f.reset();btn.disabled=false;refresh()};
+ channel=db.channel('court-'+id).on('postgres_changes',{event:'*',schema:'public',table:'court_cases',filter:'league_id=eq.'+id},refresh).on('postgres_changes',{event:'*',schema:'public',table:'court_votes'},refresh).on('postgres_changes',{event:'*',schema:'public',table:'aura_awards',filter:'league_id=eq.'+id},refresh).subscribe();
+ poll=setInterval(refresh,5000);await refresh();
+ });
+
 }
 db.auth.onAuthStateChange(()=>setTimeout(load,0));load();
 }
