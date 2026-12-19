@@ -1,0 +1,25 @@
+{
+  "name": "aura-farm-toolkit",
+  "version": "1.0.0",
+  "description": "Isolated development and testing tools for Aura Farm",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "playwright test",
+    "test:browser:install": "playwright install chromium",
+    "test:static": "node scripts/check-static.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "phaser": "3.90.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "vite": "8.4.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
