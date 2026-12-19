@@ -11,11 +11,11 @@ function element(tag,cls,text){const el=document.createElement(tag);if(cls)el.cl
 function render(){
  const s=A.read(),m=A.mission(s),lv=A.level(s);document.body.dataset.theme=s.theme;
  $('level').textContent='Level '+lv;$('xp').textContent=s.xp+' total XP · '+(100-s.xp%100)+' to next level';$('xp-bar').style.width=s.xp%100+'%';
- $('wins').textContent=s.wins;$('games-played').textContent=Object.keys(s.games).length+'/7';$('badges').textContent=s.badges.length+'/'+A.badges.length;
+ $('wins').textContent=s.wins;$('games-played').textContent=Object.keys(s.games).length+'/'+Object.keys(A.games).length;$('badges').textContent=s.badges.length+'/'+A.badges.length;
  $('daily').textContent=(m.target===3?'Land 3 fish in ':'Record a result in ')+A.games[m.game].name;$('daily-bar').style.width=Math.min(100,m.progress/m.target*100)+'%';$('daily-status').textContent=m.claimed?'Complete! New mission tomorrow (UTC).':Math.min(m.progress,m.target)+' / '+m.target;
  const w=Object.keys(s.week.games).length;$('weekly').textContent=s.week.claimed?'Completed · bonus earned':Math.min(w,3)+' / 3 games';$('weekly-bar').style.width=Math.min(100,w/3*100)+'%';
  $('games').replaceChildren(...Object.entries(A.games).map(([id,g])=>{
- const item=element('article','game'),art=element('div','art',g.icon),pic=element('img');pic.src='./arcade-art/'+id+'.jpg';pic.alt='';pic.loading='lazy';pic.onerror=()=>pic.remove();art.append(pic);
+ const item=element('article','game'),art=element('div','art',g.icon),pic=element('img');pic.src=id==='quick2'?'./quickdraw-cinematic/lineup.webp':'./arcade-art/'+id+'.jpg';pic.alt='';pic.loading='lazy';pic.onerror=()=>pic.remove();art.append(pic);
  const info=element('div','gameinfo');info.append(element('h3','',g.name),element('p','muted',g.detail),element('p','muted',s.games[id]?s.games[id].events+' results saved':'Ready to play'));
  const link=element('a','play','Play →');link.href='./'+g.file;info.append(link);if(id==='quick'){const demo=element('a','friend','Try Cinematic preview');demo.href='./quick-draw-cinematic.html';info.append(demo)}item.append(art,info);return item;
  }));
