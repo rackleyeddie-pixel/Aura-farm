@@ -39,3 +39,20 @@ test('arcade keeps original quick draw and adds a separate cinematic link',async
  await expect(page.locator('a[href="./aura-quick-draw.html"]')).toBeVisible();
  await expect(page.getByRole('link',{name:'Try Cinematic preview'})).toBeVisible();
 });
+test('living frontier moves, draws through poses, and offers independent music control',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);
+ await expect(page.locator('#loadNote')).toContainText('ready');
+ expect(await page.evaluate(()=>midSprites.complete&&midSprites.naturalWidth>0)).toBe(true);
+ const before=await page.locator('#scene').evaluate(c=>c.toDataURL());
+ await page.waitForTimeout(450);
+ expect(await page.locator('#scene').evaluate(c=>c.toDataURL())).not.toBe(before);
+ await page.locator('#music').click();await expect(page.locator('#music')).toHaveText('Music OFF');
+ expect(await page.evaluate(()=>scoreMusic.enabled)).toBe(false);
+ await page.locator('#music').click();await expect(page.locator('#music')).toHaveText('Music ON');
+ await expect.poll(()=>page.evaluate(()=>scoreMusic.running&&scoreMusic.step>0),{timeout:5000}).toBe(true);
+ await page.locator('#sound').click();await expect(page.locator('#sound')).toHaveText('Sound OFF');
+ expect(await page.evaluate(()=>scoreMusic.enabled&&!sound)).toBe(true);
+ const poses=await page.evaluate(()=>{let t=performance.now();drawAt=t;state='draw';let a=[armMotion(t,false,false),armMotion(t+80,false,false),armMotion(t+200,false,false)];state='result';visualAt=t+200;shotProgress=.48;a.push(armMotion(t+290,true,true),armMotion(t+400,true,true),armMotion(t+1900,true,true));state='idle';return a});
+ expect(poses[0]).toBe(0);expect(poses[1]).toBeGreaterThan(0);expect(poses[2]).toBeCloseTo(.48);expect(poses[3]).toBeGreaterThan(.48);expect(poses[4]).toBe(1);expect(poses[5]).toBe(0);
+ expect(errors).toEqual([]);
+});
