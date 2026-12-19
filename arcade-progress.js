@@ -9,13 +9,14 @@
     'buck':{name:'Buck Fever',file:'buck-fever-season-one-rc4.html',icon:'🦌',detail:'Four-level wild country campaign',unit:'points'},
     'reel':{name:'Reel Legends',file:'reel-legends-v11.html',icon:'🎣',detail:'Rare fish · Bosses · Comedy',unit:'points'},
     'quick':{name:'Quick Draw',file:'aura-quick-draw.html',icon:'🤠',detail:'Reaction duels · Five bounties',unit:'rounds'},
+    'quick2':{name:'Quick Draw II',file:'quick-draw-ii.html',icon:'🤠',detail:'The Unpaid Tab · Five duels + robot boss',unit:'chapters'},
     'blood':{name:'Buck Fever II',file:'buck-fever-2-v05.html',icon:'🌕',detail:'Blood Moon · Six creepy levels',unit:'points'}
   };
   const badges=[
     ['first','First Steps','Complete a match, level or catch.',s=>s.events>=1],
     ['win','Victory Lap','Win a match or complete a campaign.',s=>s.wins>=1],
     ['versatile','Jack of All Games','Record results in 3 games.',s=>Object.keys(s.games).length>=3],
-    ['all','Arcade Explorer','Record results in all 7 games.',s=>Object.keys(s.games).length>=7],
+    ['all','Arcade Explorer','Record results in all 8 games.',s=>Object.keys(s.games).length>=8],
     ['daily','Daily Grinder','Complete 3 daily missions.',s=>s.dailyWins>=3],
     ['hundred','Aura Rising','Earn 100 Arcade XP.',s=>s.xp>=100],
     ['king','Arcade Royalty','Earn 500 Arcade XP.',s=>s.xp>=500],
@@ -23,6 +24,7 @@
     ['fish','Reel Deal','Land 10 fish.',s=>(s.games.reel?.catches||0)>=10],
     ['hunter','Wild Country Champion','Finish Buck Fever.',s=>(s.games.buck?.wins||0)>0],
     ['ghost','Deadwood Duelist','Win a Quick Draw duel.',s=>(s.games.quick?.wins||0)>0],
+    ['rescue','The Unpaid Tab','Complete Quick Draw II.',s=>(s.games.quick2?.wins||0)>0],
     ['moon','Dawn Survivor','Complete Blood Moon.',s=>(s.games.blood?.wins||0)>0]
   ];
   const dateKey=(now=new Date())=>now.toISOString().slice(0,10);
